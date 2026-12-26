@@ -33,10 +33,10 @@
   // ── 시연 인물(모두 가상)
   const id = n => 'd0000000-0000-4000-8000-' + String(n).padStart(12, '0');
   const PEOPLE_OF_DEMO = [
-    { key: 'visitor', id: id(1), name: '김은혜', title: '권사', role: 'visitor', district: '5교구', extra: [], phone: '010-0000-0101', desc: '심방사역자' },
-    { key: 'visitor2', id: id(2), name: '박소망', title: '권사', role: 'visitor', district: '5교구', extra: [], phone: '010-0000-0102', desc: '심방사역자 · 같은 교구 명단 공유' },
-    { key: 'committee', id: id(3), name: '이믿음', title: '집사', role: 'committee', district: '5교구', extra: [], phone: '010-0000-0103', desc: '새가족위원' },
-    { key: 'pastor', id: id(4), name: '정목자', title: '목사', role: 'district_pastor', district: '5교구', extra: [], phone: '010-0000-0104', desc: '교구 목사' },
+    { key: 'visitor', id: id(1), name: '김은혜', title: '권사', role: 'visitor', district: '1교구', extra: [], phone: '010-0000-0101', desc: '심방사역자' },
+    { key: 'visitor2', id: id(2), name: '박소망', title: '권사', role: 'visitor', district: '1교구', extra: [], phone: '010-0000-0102', desc: '심방사역자 · 같은 교구 명단 공유' },
+    { key: 'committee', id: id(3), name: '이믿음', title: '집사', role: 'committee', district: '1교구', extra: [], phone: '010-0000-0103', desc: '새가족위원' },
+    { key: 'pastor', id: id(4), name: '정목자', title: '목사', role: 'district_pastor', district: '1교구', extra: [], phone: '010-0000-0104', desc: '교구 목사' },
     { key: 'npastor', id: id(5), name: '한새벽', title: '목사', role: 'newcomer_pastor', district: '', extra: ['newcomer_admin'], phone: '010-0000-0105', desc: '새가족 담당 목사 + 새가족 관리자(겸직)' },
     { key: 'lead', id: id(6), name: '서온유', title: '목사', role: 'visit_lead', district: '', extra: [], phone: '010-0000-0106', desc: '심방 총괄' },
     { key: 'admin', id: id(9), name: '관리자', title: '', role: 'admin', district: '', extra: [], phone: '', desc: '전체 관리자' },
@@ -58,12 +58,12 @@
     const md = n => dIso(n).slice(5);
     const recs = {}, put = (kind, p, owner = id(9)) => { recs[kind + '/' + p.id] = { kind, id: p.id, payload: p, version: 1, owner }; };
     put('settings', { id: 'groups', districts: [...Array.from({ length: 8 }, (_, i) => ({ name: (i + 1) + '교구', visitors: true })), { name: '청장년교구', visitors: false }] });
-    // 5교구 돌봄 성도(가상)
+    // 1교구 돌봄 성도(가상)
     const care = [
       ['김순자', '권사', '1951-' + md(0)], ['이영희', '집사', '1958-' + md(3)], ['박정자', '권사', '1949-' + md(6)], ['최옥순', '권사', '1955-03-14'], ['정미경', '집사', '1966-07-02'],
       ['강은숙', '권사', '1953-12-24'], ['조영수', '장로', '1950-02-11'], ['윤명숙', '집사', '1962-09-30'], ['장복순', '권사', '1947-05-05'], ['임춘자', '권사', '1952-10-19'],
       ['한상철', '안수집사', '1960-06-21'], ['오진우', '성도', '1975-01-08'], ['서민정', '집사', '1979-04-27'], ['신동철', '성도', '1968-08-16'], ['권혜자', '권사', '1956-11-03'], ['황보람', '성도', '1984-02-28'],
-    ].map(([name, office, birthDate], i) => ({ id: 'C5-' + String(i + 1).padStart(2, '0'), name, office, birthDate, birthCalendar: 'solar', district: '5교구', newcomer: false, phone: '010-0000-' + String(1001 + i) }));
+    ].map(([name, office, birthDate], i) => ({ id: 'C5-' + String(i + 1).padStart(2, '0'), name, office, birthDate, birthCalendar: 'solar', district: '1교구', newcomer: false, phone: '010-0000-' + String(1001 + i) }));
     const others = [['3교구', '노은총'], ['3교구', '유성실'], ['7교구', '남겸손'], ['7교구', '안화평']].map(([d, name], i) => ({ id: 'CX-' + (i + 1), name, office: '집사', birthDate: '1960-01-0' + (i + 1), birthCalendar: 'solar', district: d, newcomer: false, phone: '010-0000-' + String(1101 + i) }));
     for (const p of [...care, ...others]) put('people', p);
     // 연락 기록: 재연락할 분, 최근 연락, 지난주(보고 기간) 기록
@@ -84,12 +84,12 @@
     visit('C5-09', V2, inW(w0, 30), '통화 완료', { memo: '주일 예배 출석 안부', prayer: '건강' });
     visit('C5-10', V2, inW(w0, 98), '부재', { nextDate: dIso(2) });
     visit('C5-11', V2, inW(w0, 120), '통화 완료', { memo: '새 직장 출근 축하' });
-    // 새가족(5교구 일곱 분 + 다른 교구 두 분). 각자 다른 단계에 있습니다.
+    // 새가족(1교구 일곱 분 + 다른 교구 두 분). 각자 다른 단계에 있습니다.
     const nc = [
       ['N5-01', '최새봄', -3], ['N5-02', '박하늘', -10], ['N5-03', '이소망', -21], ['N5-04', '김다윗', -35], ['N5-05', '정한나', -63], ['N5-06', '강요셉', -98], ['N5-07', '윤사라', -112],
-    ].map(([pid, name, reg], i) => ({ id: pid, name, district: '5교구', newcomer: true, registeredAt: dIso(reg), phone: '010-0000-' + String(2001 + i), birthDate: '', office: '성도' }));
+    ].map(([pid, name, reg], i) => ({ id: pid, name, district: '1교구', newcomer: true, registeredAt: dIso(reg), phone: '010-0000-' + String(2001 + i), birthDate: '', office: '성도' }));
     const ncOther = [{ id: 'N3-01', name: '오믿음', district: '3교구', newcomer: true, registeredAt: dIso(-6), phone: '010-0000-2101', office: '성도' }, { id: 'N7-01', name: '서기쁨', district: '7교구', newcomer: true, registeredAt: dIso(-40), phone: '010-0000-2102', office: '성도' }];
-    const mentors = [{ id: 'M5-1', name: '조은혜', phone: '010-0000-3001', district: '5교구', trained: true, active: true, capacity: 2 }, { id: 'M5-2', name: '문사랑', phone: '010-0000-3002', district: '5교구', trained: true, active: true, capacity: 2 }, { id: 'M7-1', name: '배온유', phone: '010-0000-3003', district: '7교구', trained: true, active: true, capacity: 1 }];
+    const mentors = [{ id: 'M5-1', name: '조은혜', phone: '010-0000-3001', district: '1교구', trained: true, active: true, capacity: 2 }, { id: 'M5-2', name: '문사랑', phone: '010-0000-3002', district: '1교구', trained: true, active: true, capacity: 2 }, { id: 'M7-1', name: '배온유', phone: '010-0000-3003', district: '7교구', trained: true, active: true, capacity: 1 }];
     nc[4].mentorId = 'M5-1'; nc[5].mentorId = 'M5-2'; nc[6].mentorId = 'M5-2';
     for (const p of [...nc, ...ncOther]) put('people', p);
     for (const m of mentors) put('mentors', m);
@@ -113,8 +113,8 @@
     note('N5-03', [id(4), '정목자', 'district_pastor'], '3과 결석하셨는데 보강 일정을 이번 주 안에 안내해 주실 수 있을까요?', true, -1);
     note('N5-05', [id(3), '이믿음', 'committee'], '조은혜 도우미님과 5주차까지 잘 진행 중입니다.', false, -4);
     // 지난주 승인된 보고(사역자 둘, 위원 한 분)
-    for (const who of [V, V2]) { const r = K.makeReport(K.visitDraft(st, { userId: who[0], name: who[1], district: '5교구' }, w0), '', null, new Date(w0.end.getTime() + 3 * 3600000)); put('reports', r, who[0]); }
-    { const r = K.makeReport(N.newcomerDraft(st, { userId: id(3), name: '이믿음', district: '5교구' }, w0), '', null, new Date(w0.end.getTime() + 4 * 3600000)); put('reports', r, id(3)); }
+    for (const who of [V, V2]) { const r = K.makeReport(K.visitDraft(st, { userId: who[0], name: who[1], district: '1교구' }, w0), '', null, new Date(w0.end.getTime() + 3 * 3600000)); put('reports', r, who[0]); }
+    { const r = K.makeReport(N.newcomerDraft(st, { userId: id(3), name: '이믿음', district: '1교구' }, w0), '', null, new Date(w0.end.getTime() + 4 * 3600000)); put('reports', r, id(3)); }
     const staff = [...PEOPLE_OF_DEMO.filter(p => p.role !== 'admin').map(p => ({ user_id: p.id, display_name: p.name, role: p.role, district: p.district, extra_roles: p.extra, phone: p.phone })),
       ...OTHER_STAFF.map(([u, n, r, d]) => ({ user_id: u, display_name: n, role: r, district: d, extra_roles: [], phone: '' }))]
       .map(s => ({ church_id: CHURCH, staff_id: 'S' + s.user_id.slice(-4), status: 'active', created_at: now.toISOString(), code_issued_at: now.toISOString(), ...s }));
